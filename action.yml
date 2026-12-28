@@ -1,0 +1,65 @@
+name: 'ADA Title II, PDF/UA & WCAG 2.2 Formal CI Gate'
+description: 'Zero-dep PDF/UA-1 (ISO 14289-1) & WCAG 2.2 AA CI scanner with a 0-import Wasm64 Idris 2 formal kernel, SARIF 2.1.0 & SHA-256 receipts.'
+author: 'Neuramance, LLC'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Directory or file path to scan for PDF and HTML accessibility defects.'
+    required: false
+    default: '.'
+  min-pdf-score:
+    description: 'Minimum required ISO 14289-1 PDF/UA score (0-100) per PDF file.'
+    required: false
+    default: '90'
+  min-html-score:
+    description: 'Minimum required WCAG 2.2 AA static score (0-100) per HTML file.'
+    required: false
+    default: '85'
+  require-critical-pdf-clauses:
+    description: 'Fail if any PDF fails critical ISO 14289-1 clauses (MarkInfo, StructTreeRoot, Lang, Title, TextLayer).'
+    required: false
+    default: 'true'
+  scan-pdf:
+    description: 'Enable ISO 14289-1 PDF/UA-1 scanning.'
+    required: false
+    default: 'true'
+  scan-html:
+    description: 'Enable WCAG 2.2 AA static HTML scanning.'
+    required: false
+    default: 'true'
+  sarif-out:
+    description: 'Output path for SARIF 2.1.0 report.'
+    required: false
+    default: 'ada-wcag-report.sarif'
+  report-out:
+    description: 'Output path for JSON compliance attestation report.'
+    required: false
+    default: 'ada-wcag-report.json'
+  fail-on-policy:
+    description: 'Exit non-zero when policy verdict is FAIL.'
+    required: false
+    default: 'true'
+outputs:
+  decision:
+    description: 'Overall gate decision: PASS or FAIL.'
+  files-scanned:
+    description: 'Total PDF and HTML files scanned.'
+  pdf-count:
+    description: 'Number of PDF files audited.'
+  html-count:
+    description: 'Number of HTML files audited.'
+  failing-files:
+    description: 'Number of files violating policy thresholds.'
+  min-score-observed:
+    description: 'Lowest accessibility score observed across scanned files (0-100).'
+  receipt-sha256:
+    description: 'Deterministic SHA-256 compliance receipt over all file verdicts and Wasm64 kernel hash.'
+  sarif-path:
+    description: 'Path to generated SARIF 2.1.0 file.'
+  report-path:
+    description: 'Path to generated JSON attestation file.'
+runs:
+  using: 'node24'
+  main: 'src/index.mjs'

@@ -1,0 +1,27 @@
+{
+  "name": "ada-wcag-pdf-ci-gate",
+  "version": "1.0.0",
+  "description": "Zero-dependency ISO 14289-1 (PDF/UA-1) & WCAG 2.2 AA GitHub Action powered by a freestanding 0-import Wasm64 Idris 2 formal kernel.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test test/test_action.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "ada-title-ii",
+    "pdf-ua",
+    "iso-14289",
+    "wcag",
+    "accessibility",
+    "a11y",
+    "section-508",
+    "sarif",
+    "github-actions",
+    "wasm64",
+    "idris2"
+  ]
+}
