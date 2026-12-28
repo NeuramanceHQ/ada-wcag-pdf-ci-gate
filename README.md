@@ -54,3 +54,7 @@ Evaluates all 10 structural PDF/UA clauses (including FlateDecode compressed str
 ## Automated PDF/UA Remediation & VPAT 2.5 ACR
 
 Need automated structural PDF/UA remediation with verified Before -> After formal Wasm64 score deltas and VPAT 2.5 Accessibility Conformance Reports? Visit **[accesstag.neuramance.com](https://accesstag.neuramance.com)** ($0.49/page, $299/mo unlimited Pro, or $2,500 500-page Compliance Sprint).
+
+## Managed Cloud API (Pay-Per-Event, Zero Setup)
+
+Need a hosted REST/MCP API without setting up CI runners? Run this exact `0`-import Idris 2 Wasm64 ADA WCAG 2.2 AA & ISO 14289-1 PDF/UA auditor on demand (`$0.004`/audit, SARIF 2.1.0 + SHA-256 receipts) via **[Neuramance Security/ADA Wasm64 API on Apify](https://apify.com/neuramance/domain-rdap-dns-whois-mcp)** (`mode: "ada_wcag_pdf_audit"`).
