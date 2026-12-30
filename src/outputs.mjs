@@ -77,7 +77,7 @@ export function buildMarkdownSummary(report) {
     `- **Failing Files:** ${report.failing_files}`,
     `- **Lowest Score Observed:** ${report.min_score_observed}/100`,
     `- **Formal Wasm64 Kernel:** \`accesstag_kernel.wasm\` (${report.kernel.size_bytes} B, \`imports: 0\`, \`totality: total\`, SHA-256 \`${report.kernel.sha256.slice(0, 16)}...\`)`,
-    `- **Compliance Receipt SHA-256:** \`${report.receipt_sha256}\``,
+    `- **Report Receipt SHA-256:** \`${report.receipt_sha256}\``,
     '',
   ];
 
@@ -87,7 +87,7 @@ export function buildMarkdownSummary(report) {
     for (const p of report.pdfs) {
       const detail = p.failed_clauses.length
         ? p.failed_clauses.map((c) => c.id).slice(0, 4).join(', ')
-        : 'All 10 ISO 14289-1 clauses passed';
+        : 'All 10 checked ISO 14289-1 structural clauses passed';
       lines.push(`| \`${p.file}\` | PDF/UA | ${p.score}/100 | ${p.policy_pass ? 'PASS' : 'FAIL'} (${p.status}) | ${detail} |`);
     }
     for (const h of report.htmls) {

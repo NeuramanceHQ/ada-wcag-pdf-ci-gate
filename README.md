@@ -1,13 +1,15 @@
-# ADA Title II, PDF/UA & WCAG 2.2 Formal CI Gate
+# ADA WCAG PDF CI Gate
 
-Zero-dependency GitHub Action (`node24`) that audits repository **PDFs against ISO 14289-1 (PDF/UA-1)** and **HTML pages against WCAG 2.2 Level AA** ahead of DOJ **ADA Title II (`28 CFR Part 35`)** and **Revised Section 508** compliance deadlines.
+Zero-dependency GitHub Action (`node24`) for automated CI **structural pre-checks** of repository PDFs (10 object-graph properties derived from ISO 14289-1 / PDF/UA-1) and static HTML pages (10 machine-checkable WCAG 2.2 rules).
 
-Every PDF/UA policy verdict is computed inside a bundled **freestanding, 0-import Wasm64 Idris 2 formal kernel** (`wasm/accesstag_kernel.wasm`, `24,689 B`, `%default total`, QTT `0`-erased proofs `PdfUaProof` & `DeltaProof`, verified across all `1,024/1,024` clause bitmasks) — emitting **SARIF 2.1.0** for GitHub Code Scanning, a Markdown `GITHUB_STEP_SUMMARY`, and a deterministic **`receipt_sha256`** attestation.
+PDF clause scoring over the extracted 10-clause bitmask is computed inside a bundled freestanding, 0-import Wasm64 Idris 2 kernel (`wasm/accesstag_kernel.wasm`, `24,689 B`, `%default total`, verified across all `1,024/1,024` bitmasks), emitting **SARIF 2.1.0** for GitHub Code Scanning, a Markdown `GITHUB_STEP_SUMMARY`, and a deterministic **`receipt_sha256`** hash of the report payload.
+
+> **Scope:** Automated structural pre-check only. Passing these checks does **not** constitute legal ADA Title II / Section 508 compliance attestation and does **not** replace full `veraPDF` validation, full WCAG conformance audits, or manual keyboard and screen-reader testing.
 
 ## Quick Start
 
 ```yaml
-name: ADA Title II & WCAG CI Gate
+name: ADA WCAG PDF CI Gate
 on: [push, pull_request]
 
 jobs:
@@ -33,28 +35,24 @@ jobs:
 
 ## What It Checks
 
-### 1. PDF/UA-1 (ISO 14289-1) — Formally Graded in Wasm64 (`accesstag_kernel.wasm`)
-Evaluates all 10 structural PDF/UA clauses (including FlateDecode compressed streams):
-- `/MarkInfo << /Marked true >>` (critical, weight 14)
-- `/StructTreeRoot` logical structure tree (critical, weight 15)
-- `/Lang` primary natural language (critical, weight 10)
-- `/Title` + `/DisplayDocTitle true` (critical, weight 10)
-- XMP `pdfuaid:part=1` metadata (weight 10)
-- `/Outlines` navigation bookmarks for multi-page documents (weight 7)
-- `/Figure` `/Alt` alternative text coverage (weight 12)
-- Text layer presence vs untagged image-only scan (critical, weight 10)
-- Embedded custom fonts `/FontFile[23]` (weight 6)
-- `/Tabs /S` structure tab order (weight 6)
+### 1. PDF/UA-1 Structural Object-Graph Pre-Checks (10 Clauses, Graded in Wasm64)
+Parses PDF indirect objects, dictionaries, arrays, object streams (`/ObjStm`), and FlateDecode content/metadata streams while ignoring `%` comments and rejecting malformed PDFs (missing `%PDF-`, missing `%%EOF`, zero valid indirect objects, or unterminated objects/streams):
+- Catalog `/MarkInfo << /Marked true >>` (critical, weight 14)
+- Catalog `/StructTreeRoot` resolving to a structure root dictionary (critical, weight 15)
+- Catalog `/Lang` BCP 47 primary language string (critical, weight 10)
+- Document `/Title` (Info dict, Catalog, or Catalog `/Metadata` `dc:title`) and Catalog `/ViewerPreferences << /DisplayDocTitle true >>` (critical, weight 10)
+- Catalog `/Metadata` XMP stream declaring `pdfuaid:part=1` or `2` (weight 10)
+- Catalog `/Outlines` navigation bookmarks for multi-page documents (weight 7)
+- Per-element `/Alt` (or `/ActualText`) on every `/Figure` structure element (weight 12)
+- Searchable text operators (`BT ... Tj/TJ ... ET`) in resolved Page `/Contents` streams or `/ActualText` (critical, weight 10)
+- Per-font embedding verification (`/FontDescriptor` -> `/FontFile`, `/FontFile2`, or `/FontFile3` stream) for every non-Standard-14 font (weight 6)
+- `/Tabs /S` on every Page dictionary (weight 6)
 
-### 2. HTML Static WCAG 2.2 Level AA Checks
+### 2. Static HTML WCAG 2.2 Pre-Checks (10 Rules, Parsed Tag Attributes)
 - `WCAG-3.1.1-html-lang`, `WCAG-2.4.2-page-title`, `WCAG-1.3.1-main-landmark`
 - `WCAG-1.3.1-missing-h1`, `WCAG-1.3.1-multiple-h1`, `WCAG-1.3.1-skipped-heading-level`
 - `WCAG-1.1.1-img-alt`, `WCAG-2.4.4-empty-link`, `WCAG-4.1.2-unlabeled-button`, `WCAG-3.3.2-unlabeled-input`
 
-## Automated PDF/UA Remediation & VPAT 2.5 ACR
+## Optional Hosted PDF Remediation
 
-Need automated structural PDF/UA remediation with verified Before -> After formal Wasm64 score deltas and VPAT 2.5 Accessibility Conformance Reports? Visit **[accesstag.neuramance.com](https://accesstag.neuramance.com)** ($0.49/page, $299/mo unlimited Pro, or $2,500 500-page Compliance Sprint).
-
-## Managed Cloud API (Pay-Per-Event, Zero Setup)
-
-Need a hosted REST/MCP API without setting up CI runners? Run this exact `0`-import Idris 2 Wasm64 ADA WCAG 2.2 AA & ISO 14289-1 PDF/UA auditor on demand (`$0.004`/audit, SARIF 2.1.0 + SHA-256 receipts) via **[Neuramance Security/ADA Wasm64 API on Apify](https://apify.com/neuramance/domain-rdap-dns-whois-mcp)** (`mode: "ada_wcag_pdf_audit"`).
+Optional hosted PDF/UA remediation tooling is available at **[accesstag.neuramance.com](https://accesstag.neuramance.com)**.
