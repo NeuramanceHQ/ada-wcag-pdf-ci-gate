@@ -2,7 +2,7 @@
 
 Zero-dependency GitHub Action (`node24`) for automated CI **structural pre-checks** of repository PDFs (10 object-graph properties derived from ISO 14289-1 / PDF/UA-1) and static HTML pages (10 machine-checkable WCAG 2.2 rules).
 
-PDF clause scoring over the extracted 10-clause bitmask is computed inside a bundled freestanding, 0-import Wasm64 Idris 2 kernel (`wasm/accesstag_kernel.wasm`, `24,689 B`, `%default total`, verified across all `1,024/1,024` bitmasks), emitting **SARIF 2.1.0** for GitHub Code Scanning, a Markdown `GITHUB_STEP_SUMMARY`, and a deterministic **`receipt_sha256`** hash of the report payload.
+PDF clause scoring over the extracted 10-clause bitmask is computed inside a bundled freestanding, 0-import zero-GMP `0BSD` Wasm64 Idris 2 kernel (`wasm/accesstag_kernel.wasm`, `66,245 B`, `idris-llvm f78178b2`, `%default total`, verified across all `1,024/1,024` bitmasks), emitting **SARIF 2.1.0** for GitHub Code Scanning, a Markdown `GITHUB_STEP_SUMMARY`, and a deterministic **`receipt_sha256`** hash of the report payload.
 
 > **Scope:** Automated structural pre-check only. Passing these checks does **not** constitute legal ADA Title II / Section 508 compliance attestation and does **not** replace full `veraPDF` validation, full WCAG conformance audits, or manual keyboard and screen-reader testing.
 
@@ -55,4 +55,6 @@ Parses PDF indirect objects, dictionaries, arrays, object streams (`/ObjStm`), a
 
 ## Optional Hosted PDF Remediation
 
-Optional hosted PDF/UA remediation tooling is available at **[accesstag.neuramance.com](https://accesstag.neuramance.com)**.
+- **$19 30-Day Instant Pass (Stripe — one-time, zero auto-renewal):** [accesstag.neuramance.com/go/pass](https://accesstag.neuramance.com/go/pass)
+- **$19 9-in-1 All-Access Pass (unlocks AccessTag + all 9 Neuramance APIs/MCP & 14 OpenVSX extensions):** [verify.neuramance.com/go/pass](https://verify.neuramance.com/go/pass) ([Whop](https://verify.neuramance.com/go/all-access))
+- **Hosted PDF/UA Remediation & ADA Title II Compliance Portal:** [accesstag.neuramance.com](https://accesstag.neuramance.com)

@@ -79,7 +79,8 @@ const BAD_HTML = `<!doctype html>
 
 test('wasm64 kernel verifies all 1024 masks with 0 imports and 0 memory growth', () => {
   const kernel = new AccessTagWasmKernel();
-  assert.equal(kernel.sizeBytes, 24689);
+  assert.equal(kernel.sizeBytes, 66245);
+  assert.equal(kernel.sha256, 'f1264e5bb0af45add2753ff88804147b8991be8e13e9590def4a3f19d9631730');
   assert.ok(kernel.idrcSectionBytes > 0);
   const pagesBefore = kernel.memoryPages();
   for (let mask = 0; mask < 1024; mask += 1) {
